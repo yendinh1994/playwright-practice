@@ -31,4 +31,10 @@ export class InventoryPage {
   async openCart(){
     await this.cartLink.click();
   }
+
+  async getPrice(name: string){
+    return await this.item(name)
+      .locator('[data-test="inventory-item-price"]')
+      .innerText();
+  }
 }
